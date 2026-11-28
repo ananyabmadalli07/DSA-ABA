@@ -46,7 +46,8 @@ Postorder Traversal: 4 5 2 3 1
 | 4 | Left Skewed: 1-2-3 | 3 2 1 |
 
 ## 6. Time & Space Complexity
-| Traversal | Time Complexity | Space Complexity |
+| Traversal | Time Complexit
+| Space Complexity |
 | --- | --- | --- |
 | Inorder | O(n) | O(h) |
 | Preorder | O(n) | O(h) |

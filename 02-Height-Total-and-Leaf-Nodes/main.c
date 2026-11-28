@@ -3,32 +3,35 @@
 
 struct Node {
     int data;
-    struct Node *left, *right;
+    struct Node* left;
+    struct Node* right;
 };
 
 struct Node* createNode(int data) {
-    struct Node* n = (struct Node*)malloc(sizeof(struct Node));
-    n->data = data;
-    n->left = n->right = NULL;
-    return n;
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
 }
 
 int height(struct Node* root) {
     if (root == NULL) return 0;
-    int lh = height(root->left);
-    int rh = height(root->right);
-    return (lh > rh ? lh : rh) + 1;
+    int leftH = height(root->left);
+    int rightH = height(root->right);
+    if (leftH > rightH) return leftH + 1;
+    else return rightH + 1;
 }
 
-int countNodes(struct Node* root) {
+int totalNodes(struct Node* root) {
     if (root == NULL) return 0;
-    return 1 + countNodes(root->left) + countNodes(root->right);
+    return 1 + totalNodes(root->left) + totalNodes(root->right);
 }
 
-int countLeaf(struct Node* root) {
+int leafNodes(struct Node* root) {
     if (root == NULL) return 0;
     if (root->left == NULL && root->right == NULL) return 1;
-    return countLeaf(root->left) + countLeaf(root->right);
+    return leafNodes(root->left) + leafNodes(root->right);
 }
 
 int main() {
@@ -39,7 +42,8 @@ int main() {
     root->left->right = createNode(5);
 
     printf("Height: %d\n", height(root));
-    printf("Total Nodes: %d\n", countNodes(root));
-    printf("Leaf Nodes: %d\n", countLeaf(root));
+    printf("Total Nodes: %d\n", totalNodes(root));
+    printf("Leaf Nodes: %d\n", leafNodes(root));
+
     return 0;
 }
