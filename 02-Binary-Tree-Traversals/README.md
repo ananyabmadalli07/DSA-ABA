@@ -34,3 +34,22 @@ Input tree:
 
 ## 4. Sample Input / Output
 **Output:**
+Inorder Traversal: 4 2 5 1 3
+Preorder Traversal: 1 2 4 5 3
+Postorder Traversal: 4 5 2 3 1
+## 5. Test Cases
+| Test Case | Input Tree | Expected Inorder |
+| --- | --- | --- |
+| 1 | 1,2,3,4,5 | 4 2 5 1 3 |
+| 2 | Single Node: 10 | 10 |
+| 3 | Empty Tree: NULL | No Output |
+| 4 | Left Skewed: 1-2-3 | 3 2 1 |
+
+## 6. Time & Space Complexity
+| Traversal | Time Complexity | Space Complexity |
+| --- | --- | --- |
+| Inorder | O(n) | O(h) |
+| Preorder | O(n) | O(h) |
+| Postorder | O(n) | O(h) |
+
+Where n = number of nodes, h = height of tree.
